@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 //base class that each piece can inherit from
 public class BoardPiece : MonoBehaviour
 {
-    //What I added//
+    
     public static List<BoardPiece> AllPieces = new List<BoardPiece>();
 
     protected virtual void OnEnable()
