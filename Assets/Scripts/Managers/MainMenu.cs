@@ -5,6 +5,6 @@ public class MainMenu : MonoBehaviour
    public void StartGame()
    {
       
-      UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+      UnityEngine.SceneManagement.SceneManager.LoadScene("Main");
    }
 }
