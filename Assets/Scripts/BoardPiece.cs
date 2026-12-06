@@ -12,7 +12,7 @@ using UnityEngine.EventSystems;
 //base class that each piece can inherit from
 public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandler
 {
-    //What I added//
+    
     public static List<BoardPiece> AllPieces = new List<BoardPiece>();
 
     // Uncomment this function if we want to be able to issue movements to each piece using WASD; consuming their action, rather than moving on their own using the Command Button

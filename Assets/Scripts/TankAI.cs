@@ -8,6 +8,7 @@ public class TankAI : BoardPiece
     public BoardPiece protectedPiece;
     public BoardPiece weakestAlly;
     public BoardPiece nearestEnemy;
+    
 
     public override void Logic()
     {              
