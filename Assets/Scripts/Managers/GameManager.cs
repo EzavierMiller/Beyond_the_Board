@@ -22,6 +22,11 @@ public class GameManager : MonoBehaviour
     private readonly List<BoardPos> phaseReservations = new List<BoardPos>();
     private readonly Dictionary<BoardPiece, PieceMoraleAgent> agents = new Dictionary<BoardPiece, PieceMoraleAgent>();
 
+    public Color enemyColor = new Color(0,0,0);
+    public Color playerColor = new Color(0, 0, 0);
+    public Color rogueColor = new Color(0, 0, 0);
+    public Color defaultColor = new Color(0, 0, 0);
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -69,9 +74,9 @@ public class GameManager : MonoBehaviour
 
     public bool CanAct(BoardPiece piece)
     {
-        if (piece == null || piece.health <= 0 || !piece.gameObject.activeInHierarchy || !pieces.Contains(piece)) return false;
-        if (!GetBoard().TryGetPosition(piece, out _)) return false;
-        if (acted.Contains(piece) || rolesActed.Contains(RoleKey(piece))) return false;
+        if (piece == null || piece.health <= 0 || !piece.gameObject.activeInHierarchy || !pieces.Contains(piece)) { Debug.LogWarning("this piece cannot act"); return false; }
+        if (!GetBoard().TryGetPosition(piece, out _)) { Debug.LogWarning("this piece cannot act"); return false; }
+        if (acted.Contains(piece) || rolesActed.Contains(RoleKey(piece))) { Debug.LogWarning("this piece cannot act"); return false; }
         return Phase == TurnPhase.Player ? piece.control == Team.Player :
             Phase == TurnPhase.Enemy && piece.control == Team.AI;
     }
@@ -139,6 +144,8 @@ public class GameManager : MonoBehaviour
         if (ActingPiece != actor || actionCommitted || actor == null || target == null || damage <= 0 ||
             actor.control == target.control || !board.TryGetPosition(target, out _)) return false;
         actionCommitted = true;
+
+        ConsoleView.instance.Print($"{actor.control.ToString()} {actor.className} dealt {actor.dmg} damage to {target.control.ToString()} {target.className}.");
         target.health = Mathf.Max(0, target.health - damage);
         if (target.health == 0) CapturePiece(target, actor.control);
         return true;
@@ -149,6 +156,8 @@ public class GameManager : MonoBehaviour
         if (ActingPiece != actor || actionCommitted || actor == null || target == null || amount <= 0 || target.health <= 0 ||
             actor.control != target.control || !board.TryGetPosition(target, out _)) return false;
         actionCommitted = true;
+        ConsoleView.instance.Print($"{actor.control.ToString()} {actor.className} has healed {target.control.ToString()} {target.className} by {actor.dmg} points.");
+
         target.health = Mathf.Min(Mathf.Max(target.health, maxHealth), target.health + amount);
         return true;
     }

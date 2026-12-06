@@ -51,6 +51,7 @@ public class PieceMoraleAgent : MonoBehaviour
     {
         if (!refuseNextCommand) return false;
         refuseNextCommand = false;
+        ConsoleView.instance.Print($"{piece.control.ToString()} {piece.className} has refused orders.");
         Debug.Log($"piece={piece.name} response=refuse morale={morale}", this);
         return true;
     }
@@ -195,6 +196,7 @@ public class PieceMoraleAgent : MonoBehaviour
         if (!isRogue && morale < rogueThreshold) isRogue = true;
         else if (isRogue && morale >= recoverThreshold) isRogue = false;
         if (!isRogue) refuseNextCommand = false;
+        ConsoleView.instance.Print($"{piece.control.ToString()} {piece.className} has been captured.");
         Debug.Log($"turn={capture.Turn} piece={piece.name} id={piece.GetEntityId()} cause=capture type={capture.PieceType} side={capture.CapturedTeam} captor={capture.CapturingTeam} morale={previousMorale}->{morale} rogue={isRogue}", this);
     }
 

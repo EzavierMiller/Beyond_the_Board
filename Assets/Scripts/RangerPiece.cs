@@ -1,9 +1,19 @@
+using NUnit.Framework.Internal.Filters;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class RangerPiece : BoardPiece
 {
+    public override string className { get; set; } = "Ranger Piece";
     public int range = 3;
     public float distance = 0;
+
+
+
+
+
+
+
 
     public override void Logic()
     {

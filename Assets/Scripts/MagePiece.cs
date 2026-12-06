@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class MagePiece : BoardPiece
 {
+    public override string className { get; set; } = "Mage Piece";
     public int range = 3;
     public float distance = 0;
     private MageAgent mageAgent;

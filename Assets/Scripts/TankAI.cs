@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class TankAI : BoardPiece
 {
-   //Tank Ai 
+    public override string className { get; set; } = "Tank Piece";
+    //Tank Ai 
     public BoardPiece protectedPiece;
     public BoardPiece weakestAlly;
     public BoardPiece nearestEnemy;

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Healer_AI : BoardPiece
 {
+    public override string className { get; set; } = "Healer Piece";
     public int healAmount = 2;
     public int range = 2;
     public int maxHealth = 10;

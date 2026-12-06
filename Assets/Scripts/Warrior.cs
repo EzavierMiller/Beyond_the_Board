@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Warrior : BoardPiece
 {
+    public override string className { get; set; } = "Warrior Piece";
     public int attackRange = 1;
     
     private BoardPiece currentTarget = null;
@@ -12,10 +13,7 @@ public class Warrior : BoardPiece
     }
     public override void Advance()
     {
-        if (control == Team.AI)
-        {
-            Action();
-        }
+        Action();
     }
 
     private void Action()

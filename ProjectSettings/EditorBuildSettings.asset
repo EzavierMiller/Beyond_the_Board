@@ -12,4 +12,4 @@ EditorBuildSettings:
     path: Assets/Main.unity
     guid: 6c60c5313a0387f4e838ece7ac1e956c
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: a50d99e35d1e36649ac3142fb52611d5, type: 3}
