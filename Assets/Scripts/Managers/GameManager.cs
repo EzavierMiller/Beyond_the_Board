@@ -97,6 +97,7 @@ public class GameManager : MonoBehaviour
         if (agent != null && agent.ConsumeRefusal()) return false;
         if (piece.control == Team.Player && agent != null && agent.IsRogue)
         {
+            ConsoleView.instance.Print($"{piece.control} {piece.className} has refused orders.");
             Debug.Log($"turn={Turn} piece={piece.name} response=refuse morale={agent.Morale}", piece);
             return false;
         }
@@ -239,9 +240,10 @@ public class GameManager : MonoBehaviour
             {
                 if (defections == 0)
                 {
-                    board.SetTeam(piece, Team.Rogue);
+                    board.SetTeam(piece, Team.Rogue); // or AI if that's better
                     defections++;
                     Debug.Log($"turn={Turn} piece={piece.name} cause=defection", piece);
+                    ConsoleView.instance.Print($"{piece.control} {piece.className} has defected.");
                     continue;
                 }
                 request = agent.FallbackManic(board, reserved);
