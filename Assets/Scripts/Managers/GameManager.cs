@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEngine.GraphicsBuffer;
 
 [DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
@@ -76,9 +77,10 @@ public class GameManager : MonoBehaviour
     {
         if (piece == null || piece.health <= 0 || !piece.gameObject.activeInHierarchy || !pieces.Contains(piece)) { Debug.LogWarning("this piece cannot act"); return false; }
         if (!GetBoard().TryGetPosition(piece, out _)) { Debug.LogWarning("this piece cannot act"); return false; }
-        if (acted.Contains(piece) || rolesActed.Contains(RoleKey(piece))) { Debug.LogWarning("this piece cannot act"); return false; }
+        if (acted.Contains(piece) || rolesActed.Contains(RoleKey(piece))) { Debug.LogWarning("this piece has already acted"); return false; }
         return Phase == TurnPhase.Player ? piece.control == Team.Player :
-            Phase == TurnPhase.Enemy && piece.control == Team.AI;
+            (Phase == TurnPhase.Enemy && piece.control == Team.AI) ||
+            (Phase == TurnPhase.Rogue && piece.control == Team.Rogue);
     }
 
     private static string RoleKey(BoardPiece piece)
@@ -216,8 +218,12 @@ public class GameManager : MonoBehaviour
         phaseReservations.Clear();
         var rogues = new List<BoardPiece>();
         foreach (BoardPiece piece in pieces)
+        {
             if (piece != null && piece.control == Team.Player && agents.TryGetValue(piece, out PieceMoraleAgent agent) && agent != null && agent.IsRogue)
                 rogues.Add(piece);
+            if (piece != null && piece.control == Team.Rogue) IssueOrder(piece);
+        }
+            
         rogues.Sort((a, b) =>
         {
             int compare = agents[a].Morale.CompareTo(agents[b].Morale);
@@ -233,7 +239,7 @@ public class GameManager : MonoBehaviour
             {
                 if (defections == 0)
                 {
-                    board.SetTeam(piece, Team.AI);
+                    board.SetTeam(piece, Team.Rogue);
                     defections++;
                     Debug.Log($"turn={Turn} piece={piece.name} cause=defection", piece);
                     continue;
@@ -243,6 +249,7 @@ public class GameManager : MonoBehaviour
             if (request.Type == RequestActionType.Manic) TryManicMove(piece, request, reserved);
             else if (request.Type == RequestActionType.Refuse) agent.SetRefusal();
         }
+
     }
 
     public void TryManicMove(BoardPiece piece, RequestAction request, BoardPos[] reservedTiles)
@@ -266,6 +273,7 @@ public class GameManager : MonoBehaviour
             return;
         }
         phaseReservations.Add(destination);
+        ConsoleView.instance.Print($"{piece.control.ToString()} {piece.className} has frantically moved to ({destination.X},{destination.Y}).");
         Debug.Log($"turn={Turn} piece={piece.name} cause=manic_move tile=({destination.X},{destination.Y})", piece);
     }
 

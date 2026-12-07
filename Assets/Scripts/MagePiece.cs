@@ -7,7 +7,11 @@ public class MagePiece : BoardPiece
     public float distance = 0;
     private MageAgent mageAgent;
 
-    private void Awake() => mageAgent = GetComponent<MageAgent>();
+    protected override void Awake()
+    {
+        base.Awake();
+        mageAgent = GetComponent<MageAgent>();
+    }
     public override void Logic() { }
 
     public override void Advance()

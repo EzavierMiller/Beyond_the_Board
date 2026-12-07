@@ -1351,7 +1351,7 @@ GameObject:
   - component: {fileID: 231198369}
   - component: {fileID: 231198372}
   m_Layer: 5
-  m_Name: EnemyPieceHealer (1)
+  m_Name: PlayerPieceHealer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1393,9 +1393,9 @@ MonoBehaviour:
   morale: 100
   rogueThreshold: 40
   recoverThreshold: 50
-  defectThreshold: 10
-  manicThreshold: 25
-  moraleLostWhenAllyIsCaptured: 10
+  defectThreshold: 25
+  manicThreshold: 60
+  moraleLostWhenAllyIsCaptured: 25
   moraleGainedWhenEnemyIsCaptured: 5
   captureWeights: []
 --- !u!114 &231198370
@@ -3954,6 +3954,7 @@ MonoBehaviour:
   - {fileID: 2140444902}
   - {fileID: 1892396034}
   - {fileID: 231198370}
+  - {fileID: 1701709824}
   - {fileID: 1293963032}
   player: {fileID: 607964085}
   enemyColor: {r: 0.6117647, g: 0.2901961, b: 0.2901961, a: 1}
@@ -7189,7 +7190,7 @@ GameObject:
   - component: {fileID: 1293963031}
   - component: {fileID: 1293963034}
   m_Layer: 5
-  m_Name: EnemyPieceRanger (1)
+  m_Name: PlayerPieceRanger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7229,11 +7230,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PieceMoraleAgent
   morale: 100
-  rogueThreshold: 40
+  rogueThreshold: 75
   recoverThreshold: 50
-  defectThreshold: 10
-  manicThreshold: 25
-  moraleLostWhenAllyIsCaptured: 10
+  defectThreshold: 27
+  manicThreshold: 90
+  moraleLostWhenAllyIsCaptured: 25
   moraleGainedWhenEnemyIsCaptured: 5
   captureWeights: []
 --- !u!114 &1293963032
@@ -9989,7 +9990,7 @@ GameObject:
   - component: {fileID: 1701709823}
   - component: {fileID: 1701709826}
   m_Layer: 5
-  m_Name: EnemyPieceTank (1)
+  m_Name: PlayerPieceTank
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10031,9 +10032,9 @@ MonoBehaviour:
   morale: 100
   rogueThreshold: 40
   recoverThreshold: 50
-  defectThreshold: 10
-  manicThreshold: 25
-  moraleLostWhenAllyIsCaptured: 10
+  defectThreshold: 25
+  manicThreshold: 50
+  moraleLostWhenAllyIsCaptured: 25
   moraleGainedWhenEnemyIsCaptured: 5
   captureWeights: []
 --- !u!114 &1701709824
@@ -11109,7 +11110,7 @@ GameObject:
   - component: {fileID: 1892396033}
   - component: {fileID: 1892396037}
   m_Layer: 5
-  m_Name: EnemyPieceMage (1)
+  m_Name: PlayerPieceMage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11151,9 +11152,9 @@ MonoBehaviour:
   morale: 100
   rogueThreshold: 40
   recoverThreshold: 50
-  defectThreshold: 10
-  manicThreshold: 25
-  moraleLostWhenAllyIsCaptured: 10
+  defectThreshold: 11
+  manicThreshold: 50
+  moraleLostWhenAllyIsCaptured: 25
   moraleGainedWhenEnemyIsCaptured: 5
   captureWeights: []
 --- !u!114 &1892396034
@@ -12913,7 +12914,7 @@ GameObject:
   - component: {fileID: 2140444901}
   - component: {fileID: 2140444904}
   m_Layer: 5
-  m_Name: EnemyPieceWarrior (1)
+  m_Name: PlayerPieceWarrior
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12955,9 +12956,9 @@ MonoBehaviour:
   morale: 100
   rogueThreshold: 40
   recoverThreshold: 50
-  defectThreshold: 10
-  manicThreshold: 25
-  moraleLostWhenAllyIsCaptured: 10
+  defectThreshold: 27
+  manicThreshold: 50
+  moraleLostWhenAllyIsCaptured: 25
   moraleGainedWhenEnemyIsCaptured: 5
   captureWeights: []
 --- !u!114 &2140444902

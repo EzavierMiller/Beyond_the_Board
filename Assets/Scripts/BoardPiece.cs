@@ -16,8 +16,8 @@ public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandl
     public static List<BoardPiece> AllPieces = new List<BoardPiece>();
 
     // Uncomment this function if we want to be able to issue movements to each piece using WASD; consuming their action, rather than moving on their own using the Command Button
-    /*
-    private void Awake()
+    //
+    protected virtual void Awake()
     {
         moveAction = new UnityEngine.InputSystem.InputAction("Board Move", UnityEngine.InputSystem.InputActionType.Value, expectedControlType: "Vector2");
         moveAction.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
@@ -26,7 +26,7 @@ public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandl
         moveAction.performed += OnMove;
         endTurnAction.performed += OnEndTurn;
     }
-    */
+    //
 
     protected virtual void OnMove(UnityEngine.InputSystem.InputAction.CallbackContext context)
     {
@@ -90,6 +90,7 @@ public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandl
     private int unitSize = 25;
     private Selectable selectable;
     [SerializeField] private string pieceId;
+    private Image pieceColor;
     
     public string PieceId => string.IsNullOrEmpty(pieceId) ? GetEntityId().ToString() : pieceId;
 
@@ -99,9 +100,22 @@ public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandl
         rect = GetComponent<RectTransform>();
         selectable = GetComponent<Selectable>();
 
-        Image pieceColor = GetComponentInChildren<Image>();
+        pieceColor = GetComponentInChildren<Image>();
         selectable.targetGraphic = pieceColor;
-        switch (control) {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (rect != null)
+            rect.anchoredPosition = new Vector2((xLoc - 1) * unitSize, -((yLoc - 1) * unitSize));
+        if (Manager == null) Logic();
+        xLoc = Mathf.Clamp(xLoc, 1, 8);
+        yLoc = Mathf.Clamp(yLoc, 1, 8);
+
+        switch (control)
+        {
             case Team.None:
                 pieceColor.color = GameManager.instance.defaultColor;
                 break;
@@ -115,16 +129,6 @@ public abstract class BoardPiece : MonoBehaviour, ISelectHandler, IDeselectHandl
                 pieceColor.color = GameManager.instance.rogueColor;
                 break;
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (rect != null)
-            rect.anchoredPosition = new Vector2((xLoc - 1) * unitSize, -((yLoc - 1) * unitSize));
-        if (Manager == null) Logic();
-        xLoc = Mathf.Clamp(xLoc, 1, 8);
-        yLoc = Mathf.Clamp(yLoc, 1, 8);
     }
 
 

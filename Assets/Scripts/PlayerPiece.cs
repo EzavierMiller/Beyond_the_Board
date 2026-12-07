@@ -11,6 +11,7 @@ public class PlayerPiece : BoardPiece
     }
 
     // Comment this function if we want to have each of the player's piece movements controllable using WASD; Having both uncommented would be redundant
+    /*
     private void Awake()
     {
         moveAction = new UnityEngine.InputSystem.InputAction("Board Move", UnityEngine.InputSystem.InputActionType.Value, expectedControlType: "Vector2");
@@ -20,6 +21,6 @@ public class PlayerPiece : BoardPiece
         moveAction.performed += OnMove;
         endTurnAction.performed += OnEndTurn;
     }
-    //
+    */
     public override void Logic() { }
 }

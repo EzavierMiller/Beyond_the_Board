@@ -34,8 +34,9 @@ public class TankAI : BoardPiece
 
     }
     //Assigning the tank piece's stats
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         health = 30;
         dmg = 1;
     }
